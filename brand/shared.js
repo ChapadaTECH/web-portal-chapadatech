@@ -17,8 +17,8 @@ export const icon = (size, id = "i") => `
 </svg>`;
 
 // Wordmark "jacobina■tech".
-export const wordmark = (px) => `
-<span style="font:700 ${px}px 'Space Grotesk';letter-spacing:-.04em;color:#f7f5ef;white-space:nowrap">jacobina<span style="display:inline-block;width:.26em;height:.26em;background:#f5b301;border-radius:3px;margin:0 .04em"></span><span class="grad">tech</span></span>`;
+export const wordmark = (px, color = "#f7f5ef") => `
+<span style="font:700 ${px}px 'Space Grotesk';letter-spacing:-.04em;color:${color};white-space:nowrap">jacobina<span style="display:inline-block;width:.26em;height:.26em;background:#f5b301;border-radius:3px;margin:0 .04em"></span><span class="grad">tech</span></span>`;
 
 // Silhueta da Serra de Jacobina em linhas de contorno (igual a src/components/serra.tsx).
 export function serra(w, h, lines = 9) {

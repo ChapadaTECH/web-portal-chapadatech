@@ -5,6 +5,7 @@
  * Saídas:
  *   src/app/opengraph-image.png + twitter-image.png  (1200×630 — usadas pelo Next no <head>)
  *   brand/out/avatar.png                              (1080×1080 — Instagram/LinkedIn)
+ *   brand/out/logo-*.png                              (1200×300 — logo horizontal: fundo escuro, claro, com fundo)
  *   public/projetos/<slug>/capa.webp                  (1280×720 — capa de cada brand/projetos/<slug>.html)
  * Chrome: defina CHROME_PATH se não estiver no caminho padrão do macOS/Linux.
  */
@@ -42,13 +43,14 @@ const base = `http://127.0.0.1:${server.address().port}`;
 
 // Assíncrono de propósito: um exec síncrono bloquearia o servidor acima (mesmo processo) e o Chrome nunca receberia a página.
 const run = promisify(execFile);
-const shot = async (page, w, h, out) => {
+const shot = async (page, w, h, out, extra = []) => {
   mkdirSync(path.dirname(out), { recursive: true });
   await run(chrome, [
     "--headless=new",
     "--disable-gpu",
     "--hide-scrollbars",
     "--force-device-scale-factor=1",
+    ...extra,
     `--window-size=${w},${h}`,
     "--virtual-time-budget=8000",
     `--screenshot=${out}`,
@@ -63,6 +65,12 @@ try {
   copyFileSync(og, path.join(root, "src/app/twitter-image.png"));
   console.log("✓ src/app/twitter-image.png (cópia)");
   await shot("avatar.html", 1080, 1080, path.join(brandDir, "out/avatar.png"));
+
+  // Logo horizontal (ícone + wordmark) para uso externo (Even3, slides, cartazes).
+  const transparente = ["--default-background-color=00000000"];
+  await shot("logo.html", 1200, 300, path.join(brandDir, "out/logo-fundo-escuro.png"), transparente);
+  await shot("logo.html?tema=claro", 1200, 300, path.join(brandDir, "out/logo-fundo-claro.png"), transparente);
+  await shot("logo.html?fundo=1", 1200, 300, path.join(brandDir, "out/logo-com-fundo.png"));
 
   // Capas dos projetos: brand/projetos/<slug>.html → public/projetos/<slug>/capa.webp
   // (use no frontmatter: capa: /projetos/<slug>/capa.webp)

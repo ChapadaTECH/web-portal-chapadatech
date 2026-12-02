@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Logo jacobina.tech (horizontal)</title>
+<style id="base"></style>
+<style>
+  /* Fundo transparente por padrão (o render usa --default-background-color=0). ?fundo=1 usa o navy do site. */
+  html,body{background:transparent!important}
+  body.fundo{background:#070b1f!important}
+  .logo{display:flex;align-items:center;gap:36px;height:100vh;justify-content:center}
+</style>
+</head>
+<body>
+<div class="logo" id="logo"></div>
+<script type="module">
+  import { baseCss, icon, wordmark } from "./shared.js";
+  const q = new URLSearchParams(location.search);
+  const claro = q.get("tema") === "claro"; // claro = para fundo branco (texto escuro)
+  if (q.get("fundo") === "1") document.body.classList.add("fundo");
+  document.getElementById("base").textContent = baseCss;
+  document.getElementById("logo").innerHTML = icon(150, "l") + wordmark(118, claro ? "#0b1020" : "#f7f5ef");
+</script>
+</body>
+</html>
