@@ -2,25 +2,34 @@ name: Alerta de alterações sensíveis
 
 # Comenta no PR quando ele altera workflows ou a configuração de deploy, para quem for revisar o PR.
 #
-# pull_request_target executa SEMPRE a versão deste arquivo que está na main (a branch não consegue
-# alterá-lo) e aqui NÃO fazemos checkout do código do PR — só lemos a lista de arquivos pela API.
-# Obs.: PRs abertos pelo auto-pr.yml não disparam este evento na abertura (limitação do GITHUB_TOKEN);
-# para eles o aviso vai no corpo do PR, e este workflow cobre os pushes seguintes.
+# workflow_run executa SEMPRE a versão deste arquivo que está na main (a branch não consegue alterá-lo)
+# e não faz checkout do código do PR: só lê a lista de arquivos pela API.
+# Dispara ao fim de cada execução do CI em um PR (abertura e cada push).
+# (Antes usava pull_request_target, que passou a falhar com startup_failure nesta organização.)
 on:
-  pull_request_target:
-    types: [opened, synchronize, reopened]
+  workflow_run:
+    workflows: ["CI"]
+    types: [completed]
 
 permissions:
-  pull-requests: write
+  contents: read
 
 jobs:
   guard:
+    if: ${{ github.event.workflow_run.event == 'pull_request' }}
     runs-on: ubuntu-latest
+    permissions:
+      pull-requests: write
     steps:
       - env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          PR: ${{ github.event.pull_request.number }}
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ github.event.workflow_run.head_sha }}
+          PRS: ${{ toJSON(github.event.workflow_run.pull_requests) }}
         run: |
+          PR=$(jq -r '.[0].number // empty' <<<"$PRS")
+          [ -z "$PR" ] && PR=$(gh api "repos/$GITHUB_REPOSITORY/commits/$SHA/pulls" --jq '.[0].number // empty' || true)
+          [[ "$PR" =~ ^[0-9]+$ ]] || { echo "Nenhum PR encontrado para $SHA."; exit 0; }
+
           files=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR/files" --paginate --jq '.[].filename' \
             | grep -E '^(\.github/|firebase\.json$|\.firebaserc$)' || true)
           [ -z "$files" ] && { echo "Nenhuma alteração sensível."; exit 0; }
@@ -34,7 +43,7 @@ jobs:
             echo "$marker"
             echo "> [!WARNING]"
             echo "> **Este PR altera workflows ou a configuração de deploy.**"
-            echo "> Este PR altera workflows ou a configuração de deploy. Revise estes arquivos **com atenção antes de aprovar o merge**:"
+            echo "> Revise estes arquivos **com atenção antes de aprovar o merge**:"
             echo "$files" | sed 's/^/> - `/; s/$/`/'
           } > comment.md
           gh pr comment "$PR" --repo "$GITHUB_REPOSITORY" --body-file comment.md

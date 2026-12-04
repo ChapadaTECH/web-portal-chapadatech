@@ -70,7 +70,7 @@ Projeto Firebase: `jacobinatech` · site: https://www.chapadatech.com (também e
 | `firebase-hosting-pull-request.yml` | todo PR do próprio repo (abertura e pushes) | **Preview (build)**: gera o site com o código da branch, sem secret, e guarda como artefato |
 | `preview-deploy.yml` | fim de cada *Preview (build)* (`workflow_run`, versão da `main`) | **Preview (deploy)**: publica o artefato no canal `pr-<número>` (expira em 7 dias), comenta a URL no PR e marca o status `preview` no commit |
 | `firebase-hosting-merge.yml` | push na `main`, diário às 03:00 e manual | deploy em produção (`live`), environment `production` |
-| `pr-guard.yml` | todo PR (versão da `main`) | alerta quando o PR altera workflows ou config de deploy |
+| `pr-guard.yml` | fim de cada CI de PR (`workflow_run`, versão da `main`) | alerta quando o PR altera workflows ou config de deploy |
 
 > O `auto-pr.yml` abre o PR com o **GitHub App da organização** (variável `CHAPADATECH_APP_ID` e secret
 > `CHAPADATECH_APP_PRIVATE_KEY`, no nível da organização). Assim os workflows do PR rodam sem clique.
@@ -88,7 +88,7 @@ Requer o secret `FIREBASE_SERVICE_ACCOUNT_JACOBINATECH` nos environments `previe
 | Secret do Firebase **só em Environments** | repo → *Settings → Environments* | `production` e `preview` restritos à `main`: workflows editados numa branch não acessam o secret. Nada em *Repository secrets*. |
 | Build e deploy de preview em **workflows separados** | workflows | o código da branch roda sem secret; o deploy (`workflow_run`, sempre da `main`) só publica o artefato, com `firebase.json` da `main`. Sem aprovação manual. |
 | `CODEOWNERS` + *Require review from Code Owners* | `.github/CODEOWNERS` + ruleset | só o time `professores` libera merge (aprovação do bot do Actions não conta) |
-| `pr-guard.yml` (`pull_request_target`) | workflow | avisa no PR quando ele altera `.github/`, `firebase.json` ou `.firebaserc` — revise com atenção antes do merge |
+| `pr-guard.yml` (`workflow_run`) | workflow | avisa no PR quando ele altera `.github/`, `firebase.json` ou `.firebaserc` — revise com atenção antes do merge |
 | Checks `branch-name` e `build` obrigatórios | ruleset | branch fora do padrão `feat/ fix/ ci/ doc/ teste/` ou build quebrado não mescla |
 
 Deploy manual, se necessário: `npm run build && firebase deploy --only hosting`.
@@ -101,7 +101,7 @@ Deploy manual, se necessário: `npm run build && firebase deploy --only hosting`
 - [ ] Foto real (autorizada) de estudantes para o hero: prop `photo` em `src/components/hero-constellation.tsx`
 - [ ] **Alinhar com a coordenação e a comunicação da instituição** o uso de marca, imagens de estudantes e informações oficiais do curso
 - [ ] Coletar autorização de uso de imagem/nome de estudantes e professores
-- [ ] Configurar `NEXT_PUBLIC_SITE_URL` no ambiente de build (sitemap e Open Graph)
+- [x] Configurar `NEXT_PUBLIC_SITE_URL` no ambiente de build (sitemap e Open Graph)
 
 ## Contribuindo
 
