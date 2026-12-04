@@ -10,4 +10,4 @@ resumo: Portfólio, GitHub ativo e projetos com problema real pesam mais do que 
 
 ## Mostre, não liste
 
-Um projeto publicado com problema, solução e código vale mais que dez certificados. Use a vitrine do Jacobina.Tech a seu favor.
+Um projeto publicado com problema, solução e código vale mais que dez certificados. Use a vitrine do ChapadaTECH a seu favor.

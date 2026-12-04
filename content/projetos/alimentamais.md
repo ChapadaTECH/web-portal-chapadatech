@@ -7,7 +7,7 @@ integrantes: [Luan Menezes, Isaac Almeida]
 orientadores: [Prof. MSc. Welber]
 periodo: "2025.2"
 capa: /projetos/alimentamais/capa.webp
-repositorio: https://github.com/JacobinaTech/mobile-alimenta-mais
+repositorio: https://github.com/ChapadaTECH/mobile-alimenta-mais
 destaque: true
 status: pausado
 ---

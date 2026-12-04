@@ -1,10 +1,12 @@
 @import "tailwindcss";
 
 /*
- * Design system Jacobina.Tech
+ * Design system ChapadaTECH (marca: jacobina-tech/brand/README.md)
  * ink   → base escura (texto, hero, footer)
  * paper → fundo claro quente
- * gold  → acento/CTA (referência a Jacobina, "cidade do ouro") — usar com parcimônia
+ * gold  → Sol da marca: acento/CTA (o sol do sertão, ouro de Jacobina) — usar com parcimônia
+ * ceu   → Céu da marca: cor principal do logotipo em fundos claros
+ * noite → Noite da marca: "Chapada" do logotipo em fundos claros
  * mute  → textos secundários e bordas
  */
 @theme {
@@ -12,14 +14,17 @@
   --color-ink-2: #141b31;
   --color-night: #070b1f;
   --color-paper: #f7f5ef;
-  --color-gold: #f5b301;
+  --color-gold: #f2b705;
   --color-gold-deep: #c98f00;
   --color-mute: #5b6275;
   --color-line: #e3dfd3;
+  --color-ceu: #1b4d8c;
+  --color-noite: #0f2a4a;
 
   --font-display: var(--font-space), ui-sans-serif, system-ui;
   --font-sans: var(--font-dm), ui-sans-serif, system-ui;
   --font-mono: var(--font-jet), ui-monospace, monospace;
+  --font-brand: var(--font-saira), ui-sans-serif, system-ui;
 }
 
 html {
