@@ -9,12 +9,12 @@ export const site = {
   name: "ChapadaTECH",
   tagline: "Tecnologia que transforma.",
   description:
-    "Comunidade e portfólio dos estudantes de Análise e Desenvolvimento de Sistemas da AGES Jacobina: projetos, encontros e oportunidades em tecnologia na região.",
+    "Comunidade e portfólio dos estudantes de Análise e Desenvolvimento de Sistemas da Faculdade AGES | Jacobina: projetos, encontros e oportunidades em tecnologia na região.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.chapadatech.com",
   course: "Análise e Desenvolvimento de Sistemas",
   /** Instituição do curso. Só o nome em texto: logo/identidade visual da AGES dependem de alinhamento com a comunicação. */
   institution: {
-    name: "AGES Jacobina", // TODO: confirmar a forma oficial do nome com a coordenação
+    name: "Faculdade AGES | Jacobina",
     url: "", // TODO: página oficial do curso/campus (deixe vazio para não exibir link)
   },
   city: "Jacobina – BA",
