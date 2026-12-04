@@ -78,11 +78,12 @@ export const getEventos = () =>
 
 export const getEvento = (slug: string) => getEventos().find((e) => e.slug === slug);
 
-/** Último instante em que o evento ainda conta como "próximo": o dia, ou o fim do mês se a data é prevista. */
-const fimDoEvento = (e: Evento) =>
-  e.dataPrevista
-    ? new Date(Date.UTC(e.data.getUTCFullYear(), e.data.getUTCMonth() + 1, 0, 23, 59, 59))
-    : new Date(Date.UTC(e.data.getUTCFullYear(), e.data.getUTCMonth(), e.data.getUTCDate(), 23, 59, 59));
+/** Último instante em que o evento ainda conta como "próximo": o último dia, ou o fim do mês se a data é prevista. */
+const fimDoEvento = (e: Evento) => {
+  if (e.dataPrevista) return new Date(Date.UTC(e.data.getUTCFullYear(), e.data.getUTCMonth() + 1, 0, 23, 59, 59));
+  const d = e.dataFim ?? e.data;
+  return new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate(), 23, 59, 59));
+};
 
 /** Separa próximos (ordem cronológica) e realizados (mais recentes primeiro). */
 export function splitEventos(now = new Date()) {

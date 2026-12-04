@@ -39,16 +39,25 @@ export const professorSchema = z.object({
   ordem: z.number().default(100),
 });
 
-export const eventoSchema = z.object({
-  titulo: nonEmpty,
-  tipo: z.enum(tipoEventoIds),
-  data: date,
-  // true = só o mês está definido (use o dia 01, ex.: 2026-12-01); exibe "previsto para dezembro de 2026"
-  dataPrevista: z.boolean().default(false),
-  local: nonEmpty,
-  resumo: nonEmpty,
-  inscricao: url.optional(),
-});
+export const eventoSchema = z
+  .object({
+    titulo: nonEmpty,
+    tipo: z.enum(tipoEventoIds),
+    data: date,
+    // Último dia, para eventos de mais de um dia (ex.: data 2026-12-15, dataFim 2026-12-16)
+    dataFim: date.optional(),
+    // true = só o mês está definido (use o dia 01, ex.: 2026-12-01); exibe "previsto para dezembro de 2026"
+    dataPrevista: z.boolean().default(false),
+    horario: z.string().trim().optional(), // ex.: "19h às 22h"
+    local: nonEmpty,
+    resumo: nonEmpty,
+    inscricao: url.optional(),
+    capa: z.string().optional(), // cartaz em /public, ex.: /eventos/hands-on-ads-2026/cartaz.jpg
+  })
+  .refine((e) => !e.dataFim || e.dataFim >= e.data, {
+    message: "dataFim deve ser igual ou posterior a data",
+    path: ["dataFim"],
+  });
 
 export const postSchema = z.object({
   titulo: nonEmpty,

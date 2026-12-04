@@ -64,7 +64,7 @@ export const tiposEvento = {
   workshop: "Workshop",
   hackathon: "Hackathon",
   "visita-tecnica": "Visita técnica",
-  "ads-experience": "ADS Experience",
+  exploreads: "ExploreADS",
 } as const;
 
 export type TipoEvento = keyof typeof tiposEvento;
