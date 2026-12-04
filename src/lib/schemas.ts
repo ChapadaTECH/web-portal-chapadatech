@@ -39,6 +39,18 @@ export const professorSchema = z.object({
   ordem: z.number().default(100),
 });
 
+/** Perfil de aluno: criado pelo próprio estudante via Pull Request (content/alunos/<nome>.md). */
+export const alunoSchema = z.object({
+  nome: nonEmpty,
+  // Semestre de entrada no curso, ex.: 2025.1
+  ingresso: z.string().regex(/^\d{4}\.[12]$/, "Use o formato AAAA.S, ex.: 2025.1").optional(),
+  foto: z.string().optional(), // caminho em /public, ex.: /alunos/nome-sobrenome.webp
+  interesses: z.array(nonEmpty).max(3, "Liste no máximo 3 interesses").default([]),
+  github: url.optional(),
+  linkedin: url.optional(),
+  portfolio: url.optional(),
+});
+
 export const eventoSchema = z
   .object({
     titulo: nonEmpty,
@@ -70,5 +82,6 @@ export const postSchema = z.object({
 
 export type Projeto = z.infer<typeof projetoSchema>;
 export type Professor = z.infer<typeof professorSchema>;
+export type Aluno = z.infer<typeof alunoSchema>;
 export type Evento = z.infer<typeof eventoSchema>;
 export type Post = z.infer<typeof postSchema>;

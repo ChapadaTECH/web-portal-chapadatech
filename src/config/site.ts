@@ -38,7 +38,7 @@ export const site = {
 export const nav = [
   { href: "/#projetos", label: "Projetos" },
   { href: "/#curso", label: "O curso" },
-  { href: "/#professores", label: "Professores" },
+  { href: "/#comunidade", label: "Comunidade" },
   { href: "/#participar", label: "Participar" },
 ] as const;
 

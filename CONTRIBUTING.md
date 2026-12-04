@@ -40,12 +40,26 @@ Se algum campo estiver errado, o build falha mostrando o arquivo e o campo exato
   → at periodo
 ```
 
+## Criar seu perfil de aluno
+
+Todo estudante de ADS pode aparecer na seção **Comunidade** da home. O perfil é seu: você cria, edita e remove quando quiser, sempre por Pull Request. É um ótimo primeiro PR.
+
+1. Crie uma branch: `feat/perfil-<seu-nome>`
+2. Copie `content/alunos/_modelo.md` para `content/alunos/<nome-sobrenome>.md`
+3. Preencha só o que quiser tornar público. Apenas `nome` é obrigatório
+   - Use em `nome` o mesmo nome que aparece em `integrantes` dos seus projetos (ou informe seu `github`, se nos projetos você aparece como `@usuario`). Assim seus projetos aparecem ligados ao seu perfil
+   - Foto opcional: quadrada, até 400×400, em `public/alunos/<nome-sobrenome>.webp`
+4. Rode `npm run build`, faça o push e acompanhe o PR
+
+Para sair da página, apague o seu arquivo (e a foto) em um novo PR, ou peça a um professor.
+
 Os outros tipos de conteúdo seguem a mesma ideia — veja os `_modelo.md` em cada pasta:
 
 | Conteúdo   | Pasta                   | Schema                     |
 | ---------- | ----------------------- | -------------------------- |
 | Projetos   | `content/projetos/`     | `projetoSchema`            |
 | Professores| `content/professores/`  | `professorSchema`          |
+| Alunos     | `content/alunos/`       | `alunoSchema`              |
 | Eventos    | `content/eventos/`      | `eventoSchema`             |
 | Blog       | `content/blog/`         | `postSchema` (campo `quadro`) — fora do ar por enquanto |
 

@@ -4,10 +4,12 @@ import matter from "gray-matter";
 import { marked } from "marked";
 import { z } from "zod";
 import {
+  alunoSchema,
   eventoSchema,
   postSchema,
   professorSchema,
   projetoSchema,
+  type Aluno,
   type Evento,
   type Post,
   type Professor,
@@ -72,6 +74,23 @@ export const getProfessores = () =>
       (a, b) => a.ordem - b.ordem || a.nome.localeCompare(b.nome),
     ),
   ) as Entry<Professor>[];
+
+export const getAlunos = () =>
+  memo("alunos", () =>
+    loadCollection("alunos", alunoSchema).sort((a, b) => a.nome.localeCompare(b.nome, "pt-BR")),
+  ) as Entry<Aluno>[];
+
+const semAcento = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+const usuarioGithub = (url?: string) => url?.replace(/\/+$/, "").split("/").pop()?.toLowerCase();
+
+/** Projetos em que o aluno aparece em `integrantes`, pelo nome ou pelo @usuário do GitHub. */
+export function projetosDoAluno(aluno: Aluno) {
+  const nome = semAcento(aluno.nome);
+  const gh = usuarioGithub(aluno.github);
+  return getProjetos().filter((p) =>
+    p.integrantes.some((i) => semAcento(i) === nome || (!!gh && i.replace(/^@/, "").toLowerCase() === gh)),
+  );
+}
 
 export const getEventos = () =>
   memo("eventos", () => loadCollection("eventos", eventoSchema).sort(byDateDesc)) as Entry<Evento>[];

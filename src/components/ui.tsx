@@ -152,8 +152,8 @@ export function Section({ className = "", ...props }: ComponentProps<"section">)
   return <section className={`py-20 sm:py-28 ${className}`} {...props} />;
 }
 
-export function Avatar({ src, name, initials, size = "md" }: { src?: string; name: string; initials: string; size?: "md" | "lg" }) {
-  const dim = size === "lg" ? "h-24 w-24 text-2xl" : "h-16 w-16 text-lg";
+export function Avatar({ src, name, initials, size = "md" }: { src?: string; name: string; initials: string; size?: "sm" | "md" | "lg" }) {
+  const dim = { sm: "h-12 w-12 text-base", md: "h-16 w-16 text-lg", lg: "h-24 w-24 text-2xl" }[size];
   if (src)
     // eslint-disable-next-line @next/next/no-img-element
     return <img src={src} alt={name} className={`${dim} rounded-2xl object-cover`} loading="lazy" />;
