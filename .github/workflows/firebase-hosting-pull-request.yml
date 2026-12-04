@@ -1,22 +1,23 @@
-name: Preview (Firebase Hosting)
+name: Preview (build)
 
-# Cada PR ganha uma URL de preview (expira em 7 dias), comentada no próprio PR.
+# Etapa 1 de 2 do preview de cada PR: gera o site com o código da branch, SEM nenhum secret,
+# e guarda como artefato. A publicação fica no preview-deploy.yml (etapa 2), que roda da main.
 #
-# Segurança (alunos têm permissão de escrita):
-# - build: roda o código da branch SEM acesso a secrets e gera o site como artefato.
-# - deploy: usa o environment "preview" (aprovação obrigatória do time professores), pega o firebase.json
-#   da MAIN (ele aceita hooks de predeploy) e só publica o artefato — nenhum código da branch roda aqui.
-# Cobre a abertura e todos os pushes do PR. Em PRs abertos pelo auto-pr.yml (github-actions[bot]),
-# a primeira execução pede "Approve and run workflows" no PR antes de rodar.
+# Por que separado: em PRs de branches do próprio repositório, este arquivo roda na versão da branch.
+# Se ele tivesse acesso ao secret do Firebase, qualquer aluno poderia editá-lo e vazar a credencial.
 on:
   pull_request:
 
 permissions:
   contents: read
 
+concurrency:
+  group: preview-build-${{ github.head_ref }}
+  cancel-in-progress: true
+
 jobs:
   build:
-    # PRs de forks não recebem secrets: sem preview (o CI ainda valida o build).
+    # Forks não ganham preview (o CI ainda valida o build).
     if: ${{ github.event.pull_request.head.repo.full_name == github.repository }}
     runs-on: ubuntu-latest
     steps:
@@ -34,30 +35,3 @@ jobs:
           name: site
           path: out
           retention-days: 1
-
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    environment: preview
-    permissions:
-      checks: write
-      contents: read
-      pull-requests: write
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ github.event.repository.default_branch }} # firebase.json/.firebaserc confiáveis
-          sparse-checkout: |
-            firebase.json
-            .firebaserc
-          sparse-checkout-cone-mode: false
-      - uses: actions/download-artifact@v4
-        with:
-          name: site
-          path: out
-      - uses: FirebaseExtended/action-hosting-deploy@v0
-        with:
-          repoToken: ${{ secrets.GITHUB_TOKEN }}
-          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JACOBINATECH }}
-          projectId: jacobinatech
-          expires: 7d

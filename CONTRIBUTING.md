@@ -6,7 +6,7 @@ Este site é um **projeto acadêmico permanente**: é desenvolvido e mantido pel
 
 Há dois caminhos:
 
-- **Alunos das turmas** (membros da organização, com permissão de escrita): crie a branch **no próprio repositório**. O PR abre sozinho e ganha preview (liberado por um professor).
+- **Alunos das turmas** (membros da organização, com permissão de escrita): crie a branch **no próprio repositório**. O PR abre sozinho e ganha um link de preview, comentado no próprio PR.
 - **Comunidade** (ex-alunos, visitantes): faça um **fork** e abra o PR pelo GitHub. O CI valida normalmente; não há preview para forks.
 
 Em ambos, o merge na `main` exige os checks `branch-name` e `build` verdes e a aprovação do time `professores`.
@@ -19,6 +19,14 @@ Em ambos, o merge na `main` exige os checks `branch-name` e `build` verdes e a a
    - `teste/<descricao>` — testes automatizados ou experimentos. Ex.: `teste/validacao-schemas`
 
    Use minúsculas, números e hífens. **Branches fora desse padrão não abrem PR automático e não podem ser mescladas** (o check `branch-name` falha).
+
+   O jeito mais fácil é deixar o script criar a branch, já no padrão e a partir da `main` atualizada:
+
+   ```bash
+   npm run branch -- feat "Projeto Agenda Saúde"   # → feat/projeto-agenda-saude
+   ```
+
+   O `npm install` também ativa um hook de `pre-push`: se o nome da branch estiver fora do padrão, o push é recusado no seu computador, com a explicação de como renomear.
 2. Rode localmente: `npm install && npm run dev` → http://localhost:3000
 3. Faça a alteração e confira que `npm run build` passa
 4. Faça o push. Em branches do próprio repositório o PR é aberto automaticamente; em forks, abra o PR pelo GitHub. O CI valida e um(a) professor(a) revisa.

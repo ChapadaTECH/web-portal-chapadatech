@@ -1,6 +1,6 @@
 name: Alerta de alterações sensíveis
 
-# Comenta no PR quando ele altera workflows ou a configuração de deploy, para quem for aprovar o preview.
+# Comenta no PR quando ele altera workflows ou a configuração de deploy, para quem for revisar o PR.
 #
 # pull_request_target executa SEMPRE a versão deste arquivo que está na main (a branch não consegue
 # alterá-lo) e aqui NÃO fazemos checkout do código do PR — só lemos a lista de arquivos pela API.
@@ -34,7 +34,7 @@ jobs:
             echo "$marker"
             echo "> [!WARNING]"
             echo "> **Este PR altera workflows ou a configuração de deploy.**"
-            echo "> O preview roda a versão dos workflows desta branch. Revise estes arquivos **antes de aprovar o environment \`preview\`**:"
+            echo "> Este PR altera workflows ou a configuração de deploy. Revise estes arquivos **com atenção antes de aprovar o merge**:"
             echo "$files" | sed 's/^/> - `/; s/$/`/'
           } > comment.md
           gh pr comment "$PR" --repo "$GITHUB_REPOSITORY" --body-file comment.md
