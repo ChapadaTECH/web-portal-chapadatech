@@ -15,7 +15,7 @@ export const site = {
   /** Instituição do curso. Só o nome em texto: logo/identidade visual da AGES dependem de alinhamento com a comunicação. */
   institution: {
     name: "Faculdade AGES | Jacobina",
-    url: "", // TODO: página oficial do curso/campus (deixe vazio para não exibir link)
+    url: "https://www.ages.edu.br", // site oficial (deixe vazio para não exibir link)
   },
   city: "Jacobina – BA",
   contact: {
@@ -24,8 +24,7 @@ export const site = {
   },
   social: {
     instagram: "https://instagram.com/", // TODO
-    linkedin: "https://linkedin.com/", // TODO
-    github: "https://github.com/", // TODO: organização do curso no GitHub
+    github: "https://github.com/ChapadaTECH",
     youtube: "https://youtube.com/", // TODO
   },
   repo: "https://github.com/ChapadaTECH/web-portal-jacobinatech", // usado em "Contribuir" e "Sugerir correção"
@@ -38,7 +37,7 @@ export const site = {
 export const nav = [
   { href: "/#projetos", label: "Projetos" },
   { href: "/#curso", label: "O curso" },
-  { href: "/#professores", label: "Professores" },
+  { href: "/#comunidade", label: "Comunidade" },
   { href: "/#participar", label: "Participar" },
 ] as const;
 
@@ -64,7 +63,7 @@ export const tiposEvento = {
   workshop: "Workshop",
   hackathon: "Hackathon",
   "visita-tecnica": "Visita técnica",
-  "ads-experience": "ADS Experience",
+  exploreads: "ExploreADS",
 } as const;
 
 export type TipoEvento = keyof typeof tiposEvento;

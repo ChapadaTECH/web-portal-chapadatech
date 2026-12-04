@@ -39,16 +39,37 @@ export const professorSchema = z.object({
   ordem: z.number().default(100),
 });
 
-export const eventoSchema = z.object({
-  titulo: nonEmpty,
-  tipo: z.enum(tipoEventoIds),
-  data: date,
-  // true = só o mês está definido (use o dia 01, ex.: 2026-12-01); exibe "previsto para dezembro de 2026"
-  dataPrevista: z.boolean().default(false),
-  local: nonEmpty,
-  resumo: nonEmpty,
-  inscricao: url.optional(),
+/** Perfil de aluno: criado pelo próprio estudante via Pull Request (content/alunos/<nome>.md). */
+export const alunoSchema = z.object({
+  nome: nonEmpty,
+  // Semestre de entrada no curso, ex.: 2025.1
+  ingresso: z.string().regex(/^\d{4}\.[12]$/, "Use o formato AAAA.S, ex.: 2025.1").optional(),
+  foto: z.string().optional(), // caminho em /public, ex.: /alunos/nome-sobrenome.webp
+  interesses: z.array(nonEmpty).max(3, "Liste no máximo 3 interesses").default([]),
+  github: url.optional(),
+  linkedin: url.optional(),
+  portfolio: url.optional(),
 });
+
+export const eventoSchema = z
+  .object({
+    titulo: nonEmpty,
+    tipo: z.enum(tipoEventoIds),
+    data: date,
+    // Último dia, para eventos de mais de um dia (ex.: data 2026-12-15, dataFim 2026-12-16)
+    dataFim: date.optional(),
+    // true = só o mês está definido (use o dia 01, ex.: 2026-12-01); exibe "previsto para dezembro de 2026"
+    dataPrevista: z.boolean().default(false),
+    horario: z.string().trim().optional(), // ex.: "19h às 22h"
+    local: nonEmpty,
+    resumo: nonEmpty,
+    inscricao: url.optional(),
+    capa: z.string().optional(), // cartaz em /public, ex.: /eventos/hands-on-ads-2026/cartaz.jpg
+  })
+  .refine((e) => !e.dataFim || e.dataFim >= e.data, {
+    message: "dataFim deve ser igual ou posterior a data",
+    path: ["dataFim"],
+  });
 
 export const postSchema = z.object({
   titulo: nonEmpty,
@@ -61,5 +82,6 @@ export const postSchema = z.object({
 
 export type Projeto = z.infer<typeof projetoSchema>;
 export type Professor = z.infer<typeof professorSchema>;
+export type Aluno = z.infer<typeof alunoSchema>;
 export type Evento = z.infer<typeof eventoSchema>;
 export type Post = z.infer<typeof postSchema>;

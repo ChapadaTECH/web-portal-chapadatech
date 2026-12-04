@@ -3,7 +3,7 @@ import { Button, Container, SectionHeader } from "@/components/ui";
 import { tiposEvento } from "@/config/site";
 import type { Entry } from "@/lib/content";
 import type { Evento } from "@/lib/schemas";
-import { formatEventoData, formatEventoSelo } from "@/lib/format";
+import { formatEventoData, formatEventoSelo, isMultiDia } from "@/lib/format";
 
 /*
  * Agenda (eventos são raros, 1–2 por ano). Só aparece quando há evento agendado.
@@ -14,10 +14,12 @@ import { formatEventoData, formatEventoSelo } from "@/lib/format";
 function Selo({ evento, size }: { evento: Entry<Evento>; size: "lg" | "md" | "sm" }) {
   const { topo, base } = formatEventoSelo(evento);
   const box = { lg: "h-36 w-36 rounded-[2rem]", md: "h-28 w-28 rounded-3xl", sm: "h-16 w-16 rounded-2xl" }[size];
+  // Mês previsto ou intervalo ("15–16") ocupam mais largura: fonte um degrau menor
+  const largo = evento.dataPrevista || isMultiDia(evento);
   const top = {
-    lg: evento.dataPrevista ? "text-5xl" : "text-6xl",
-    md: evento.dataPrevista ? "text-4xl" : "text-5xl",
-    sm: evento.dataPrevista ? "text-xl" : "text-2xl",
+    lg: largo ? "text-5xl" : "text-6xl",
+    md: largo ? "text-4xl" : "text-5xl",
+    sm: largo ? "text-lg" : "text-2xl",
   }[size];
   return (
     <div
@@ -41,7 +43,8 @@ function Destaque({ evento, grande }: { evento: Entry<Evento>; grande: boolean }
         <Selo evento={evento} size={grande ? "lg" : "md"} />
         <div className="min-w-0">
           <p className="text-sm text-paper/55">
-            {tiposEvento[evento.tipo]} · {formatEventoData(evento)} · {evento.local}
+            {tiposEvento[evento.tipo]} · {formatEventoData(evento)}
+            {evento.horario && ` · ${evento.horario}`} · {evento.local}
           </p>
           <h3
             className={`mt-2 font-display font-bold tracking-tight text-balance ${

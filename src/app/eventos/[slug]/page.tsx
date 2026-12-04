@@ -18,7 +18,12 @@ export function generateStaticParams() {
 export async function generateMetadata(props: PageProps<"/eventos/[slug]">): Promise<Metadata> {
   const { slug } = await props.params;
   const e = getEvento(slug);
-  return e ? { title: e.titulo, description: e.resumo } : {};
+  if (!e) return {};
+  return {
+    title: e.titulo,
+    description: e.resumo,
+    ...(e.capa && { openGraph: { title: e.titulo, description: e.resumo, images: [e.capa] } }),
+  };
 }
 
 export default async function EventoPage(props: PageProps<"/eventos/[slug]">) {
@@ -39,6 +44,12 @@ export default async function EventoPage(props: PageProps<"/eventos/[slug]">) {
               <time dateTime={e.dataPrevista ? e.data.toISOString().slice(0, 7) : e.data.toISOString().slice(0, 10)}>{formatEventoData(e)}</time>
             </dd>
           </div>
+          {e.horario && (
+            <div>
+              <dt className="text-sm text-paper/50">Horário</dt>
+              <dd className="mt-1 font-medium">{e.horario}</dd>
+            </div>
+          )}
           <div>
             <dt className="text-sm text-paper/50">Local</dt>
             <dd className="mt-1 font-medium">{e.local}</dd>
@@ -53,8 +64,17 @@ export default async function EventoPage(props: PageProps<"/eventos/[slug]">) {
         )}
       </PageHero>
       <Section>
-        <Container>
+        <Container className={e.capa ? "grid gap-12 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start" : ""}>
           <div className="prose max-w-3xl" dangerouslySetInnerHTML={{ __html: e.html }} />
+          {e.capa && (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={e.capa}
+              alt={`Cartaz: ${e.titulo}`}
+              loading="lazy"
+              className="w-full max-w-sm rounded-2xl border border-line shadow-xl shadow-ink/10 lg:sticky lg:top-28"
+            />
+          )}
         </Container>
       </Section>
     </>
