@@ -6,11 +6,11 @@
  * e a comunicação da instituição o uso de marca, imagens de estudantes e dados oficiais do curso.
  */
 export const site = {
-  name: "Jacobina.Tech",
+  name: "ChapadaTECH",
   tagline: "Tecnologia que transforma.",
   description:
     "Comunidade e portfólio dos estudantes de Análise e Desenvolvimento de Sistemas da AGES Jacobina: projetos, encontros e oportunidades em tecnologia na região.",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://jacobina.tech",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.chapadatech.com",
   course: "Análise e Desenvolvimento de Sistemas",
   /** Instituição do curso. Só o nome em texto: logo/identidade visual da AGES dependem de alinhamento com a comunicação. */
   institution: {
@@ -19,7 +19,7 @@ export const site = {
   },
   city: "Jacobina – BA",
   contact: {
-    email: "contato@jacobina.tech", // TODO: confirmar e-mail oficial
+    email: "contato@chapadatech.com", // TODO: confirmar e-mail oficial
     address: "Jacobina – BA", // TODO: endereço oficial do campus
   },
   social: {
@@ -28,7 +28,7 @@ export const site = {
     github: "https://github.com/", // TODO: organização do curso no GitHub
     youtube: "https://youtube.com/", // TODO
   },
-  repo: "https://github.com/JacobinaTech/web-portal-jacobinatech", // usado em "Contribuir" e "Sugerir correção"
+  repo: "https://github.com/ChapadaTECH/web-portal-jacobinatech", // usado em "Contribuir" e "Sugerir correção"
 } as const;
 
 /**
@@ -52,7 +52,7 @@ export const quadros = {
   "professor-responde": { label: "Professor Responde", desc: "Dicas e explicações dos professores" },
   "ads-na-pratica": { label: "ADS na Prática", desc: "Bastidores das atividades e laboratórios" },
   "carreira-em-ti": { label: "Carreira em TI", desc: "Profissões, salários, certificações e mercado" },
-  "jacobina-tech": { label: "Jacobina Tech", desc: "Tecnologia e inovação na região" },
+  "jacobina-tech": { label: "ChapadaTECH", desc: "Tecnologia e inovação na região" },
 } as const;
 
 export type QuadroId = keyof typeof quadros;

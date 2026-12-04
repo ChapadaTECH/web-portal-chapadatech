@@ -8,7 +8,7 @@ orientadores: [Prof. MSc. Welber]
 periodo: "2025.1"
 disciplina: Programação de Sistemas Computacionais · Sistemas Computacionais e Segurança
 capa: /projetos/egameleague/capa.webp
-repositorio: https://github.com/JacobinaTech/web-egame-league
+repositorio: https://github.com/ChapadaTECH/web-egame-league
 destaque: true
 status: concluido
 ---

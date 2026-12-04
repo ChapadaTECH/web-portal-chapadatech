@@ -7,7 +7,7 @@ integrantes: [Lucca Nascimento, Juliana Bastos Ghisi Santana, Ian Gabriel Guimar
 orientadores: [Prof. MSc. Welber]
 periodo: "2025.2"
 capa: /projetos/inalerta/capa.webp
-repositorio: https://github.com/JacobinaTech/api-in-alerta
+repositorio: https://github.com/ChapadaTECH/api-in-alerta
 destaque: true
 status: pausado
 ---

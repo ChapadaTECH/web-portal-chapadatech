@@ -1,12 +1,12 @@
 ---
 titulo: Por que este site é um projeto acadêmico
 data: 2026-11-26
-autor: Coordenação Jacobina.Tech
+autor: Coordenação ChapadaTECH
 quadro: ads-na-pratica
-resumo: O Jacobina.Tech é construído pelos próprios estudantes. Entenda como funciona e como participar.
+resumo: O ChapadaTECH é construído pelos próprios estudantes. Entenda como funciona e como participar.
 ---
 
-O Jacobina.Tech não é só um canal de divulgação: é um **projeto acadêmico permanente**.
+O ChapadaTECH não é só um canal de divulgação: é um **projeto acadêmico permanente**.
 
 ## Quem faz o quê
 

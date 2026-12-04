@@ -1,4 +1,4 @@
-# Jacobina.Tech — Tecnologia que transforma.
+# ChapadaTECH — Tecnologia que transforma.
 
 Identidade digital do curso de Análise e Desenvolvimento de Sistemas em Jacobina: divulgar projetos, conectar talentos e fortalecer a formação tecnológica na região.
 
@@ -62,7 +62,7 @@ src/
 
 ## Deploy (Firebase Hosting + GitHub Actions)
 
-Projeto Firebase: `jacobinatech` · site: https://jacobina.tech (também em https://jacobinatech.web.app)
+Projeto Firebase: `jacobinatech` · site: https://www.chapadatech.com (também em https://jacobinatech.web.app)
 
 | Workflow | Quando | O que faz |
 | --- | --- | --- |
