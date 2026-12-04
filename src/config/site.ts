@@ -23,9 +23,9 @@ export const site = {
     address: "Jacobina – BA", // TODO: endereço oficial do campus
   },
   social: {
-    instagram: "https://instagram.com/", // TODO
+    instagram: "https://www.instagram.com/chapada.tech/",
     github: "https://github.com/ChapadaTECH",
-    youtube: "https://youtube.com/", // TODO
+    youtube: "https://www.youtube.com/@chapadatech",
   },
   repo: "https://github.com/ChapadaTECH/web-portal-jacobinatech", // usado em "Contribuir" e "Sugerir correção"
 } as const;
