@@ -11,6 +11,6 @@ resumo: Curso prático nas férias para dominar Git e GitHub — do primeiro com
 
 - Versionamento com Git: commits, branches e histórico
 - Colaboração no GitHub: repositórios, forks e **Pull Requests**
-- Revisão de código e integração contínua, como nos projetos da Jacobina.Tech
+- Revisão de código e integração contínua, como nos projetos da ChapadaTECH
 
 Data, local e inscrições serão divulgados em breve.

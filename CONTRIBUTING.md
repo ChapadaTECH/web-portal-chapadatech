@@ -1,4 +1,4 @@
-# Como contribuir com o Jacobina.Tech
+# Como contribuir com o ChapadaTECH
 
 Este site é um **projeto acadêmico permanente**: é desenvolvido e mantido pelos estudantes de ADS, com orientação dos professores. Toda mudança entra por **Pull Request**.
 
