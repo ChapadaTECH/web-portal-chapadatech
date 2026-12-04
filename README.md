@@ -66,16 +66,18 @@ Projeto Firebase: `jacobinatech` · site: https://www.chapadatech.com (também e
 
 | Workflow | Quando | O que faz |
 | --- | --- | --- |
-| `auto-pr.yml` | 1º push de branch `feat/…`, `fix/…`, `ci/…`, `doc/…` ou `teste/…` | **abre o PR** para a `main` |
+| `auto-pr.yml` | 1º push de branch `feat/…`, `fix/…`, `ci/…`, `doc/…` ou `teste/…` | **abre o PR** para a `main`, com o GitHub App da organização |
 | `ci.yml` | push em `feat/…`, `fix/…`, `ci/…`, `doc/…`, `teste/…` e todo PR | checks `branch-name` (padrão do nome) e `build` (lint + build + validação do conteúdo), exigidos pelo ruleset |
-| `firebase-hosting-pull-request.yml` | todo PR do próprio repo (abertura e pushes) | build sem secret → deploy no **canal de preview** (environment `preview`, com aprovação) e comenta a URL (expira em 7 dias) |
+| `firebase-hosting-pull-request.yml` | todo PR do próprio repo (abertura e pushes) | **Preview (build)**: gera o site com o código da branch, sem secret, e guarda como artefato |
+| `preview-deploy.yml` | fim de cada *Preview (build)* (`workflow_run`, versão da `main`) | **Preview (deploy)**: publica o artefato no canal `pr-<número>` (expira em 7 dias), comenta a URL no PR e marca o status `preview` no commit |
 | `firebase-hosting-merge.yml` | push na `main`, diário às 03:00 e manual | deploy em produção (`live`), environment `production` |
 | `pr-guard.yml` | todo PR (versão da `main`) | alerta quando o PR altera workflows ou config de deploy |
 
-> PRs abertos pelo Actions (via `GITHUB_TOKEN`) disparam o `pull_request`, mas o GitHub pede
-> **"Approve and run workflows"** no PR na primeira execução. Por isso os checks exigidos (`branch-name`, `build`)
-> rodam no push. Requer em *Settings → Actions → General*: **"Allow GitHub Actions to create and approve pull requests"**
-> (também liberado no nível da organização).
+> O `auto-pr.yml` abre o PR com o **GitHub App da organização** (variável `CHAPADATECH_APP_ID` e secret
+> `CHAPADATECH_APP_PRIVATE_KEY`, no nível da organização). Assim os workflows do PR rodam sem clique.
+> Sem o App, ele usa o `GITHUB_TOKEN`, e o GitHub pede **"Approve and run workflows"** em todo push do PR;
+> os checks exigidos (`branch-name`, `build`) rodam no push de qualquer forma. O fallback requer em
+> *Settings → Actions → General*: **"Allow GitHub Actions to create and approve pull requests"**.
 
 Requer o secret `FIREBASE_SERVICE_ACCOUNT_JACOBINATECH` nos environments `preview` e `production`, criado por
 `firebase init hosting:github` (responda **não** quando ele oferecer criar os workflows — eles já existem).
@@ -84,10 +86,10 @@ Requer o secret `FIREBASE_SERVICE_ACCOUNT_JACOBINATECH` nos environments `previe
 
 | Controle | Onde | Efeito |
 | --- | --- | --- |
-| Secret do Firebase **só em Environments** | repo → *Settings → Environments* | `production` restrito à `main`; `preview` exige aprovação do time `professores`. Nada em *Repository secrets*. |
-| Build e deploy de preview em **jobs separados** | workflows | o código da branch roda sem secret; o deploy só publica o artefato, com `firebase.json` da `main` |
+| Secret do Firebase **só em Environments** | repo → *Settings → Environments* | `production` e `preview` restritos à `main`: workflows editados numa branch não acessam o secret. Nada em *Repository secrets*. |
+| Build e deploy de preview em **workflows separados** | workflows | o código da branch roda sem secret; o deploy (`workflow_run`, sempre da `main`) só publica o artefato, com `firebase.json` da `main`. Sem aprovação manual. |
 | `CODEOWNERS` + *Require review from Code Owners* | `.github/CODEOWNERS` + ruleset | só o time `professores` libera merge (aprovação do bot do Actions não conta) |
-| `pr-guard.yml` (`pull_request_target`) | workflow | avisa no PR quando ele altera `.github/`, `firebase.json` ou `.firebaserc` — revise antes de aprovar o preview |
+| `pr-guard.yml` (`pull_request_target`) | workflow | avisa no PR quando ele altera `.github/`, `firebase.json` ou `.firebaserc` — revise com atenção antes do merge |
 | Checks `branch-name` e `build` obrigatórios | ruleset | branch fora do padrão `feat/ fix/ ci/ doc/ teste/` ou build quebrado não mescla |
 
 Deploy manual, se necessário: `npm run build && firebase deploy --only hosting`.
