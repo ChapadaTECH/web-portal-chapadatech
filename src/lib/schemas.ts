@@ -63,8 +63,8 @@ export const eventoSchema = z
     horario: z.string().trim().optional(), // ex.: "19h às 22h"
     local: nonEmpty,
     resumo: nonEmpty,
-    inscricao: url.optional(),
-    capa: z.string().optional(), // cartaz em /public, ex.: /eventos/hands-on-ads-2026/cartaz.jpg
+    // Página do evento com inscrição (Even3, Sympla…). Sem link = evento ainda não definido: o card não leva a lugar nenhum.
+    link: url.optional(),
   })
   .refine((e) => !e.dataFim || e.dataFim >= e.data, {
     message: "dataFim deve ser igual ou posterior a data",

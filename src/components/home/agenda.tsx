@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { Button, Container, SectionHeader } from "@/components/ui";
 import { tiposEvento } from "@/config/site";
 import type { Entry } from "@/lib/content";
@@ -54,33 +53,49 @@ function Destaque({ evento, grande }: { evento: Entry<Evento>; grande: boolean }
             {evento.titulo}
           </h3>
           <p className={`mt-4 max-w-2xl text-paper/70 ${grande ? "text-lg sm:text-xl" : ""}`}>{evento.resumo}</p>
-          <div className="mt-8 flex flex-wrap items-center gap-3">
-            <Button href={`/eventos/${evento.slug}/`}>Saiba mais</Button>
-            {evento.inscricao && (
-              <Button href={evento.inscricao} variant="ghost" external>
-                Fazer inscrição
+          {evento.link && (
+            <div className="mt-8">
+              <Button href={evento.link} external>
+                Inscreva-se
               </Button>
-            )}
-          </div>
+            </div>
+          )}
         </div>
       </div>
     </article>
   );
 }
 
+/** Card menor. Só é clicável (abre a página do evento em nova aba) quando o evento já tem link. */
 function Compacto({ evento }: { evento: Entry<Evento> }) {
-  return (
-    <Link
-      href={`/eventos/${evento.slug}/`}
-      className="group flex h-full gap-5 rounded-3xl bg-white p-6 ring-1 ring-line transition-all hover:-translate-y-0.5 hover:shadow-xl hover:shadow-ink/5"
-    >
+  const conteudo = (
+    <>
       <Selo evento={evento} size="sm" />
       <div className="min-w-0">
         <p className="text-sm text-mute">{tiposEvento[evento.tipo]}</p>
-        <h3 className="mt-1 font-display text-xl font-semibold leading-snug group-hover:text-indigo-600">{evento.titulo}</h3>
+        <h3 className={`mt-1 font-display text-xl font-semibold leading-snug ${evento.link ? "group-hover:text-indigo-600" : ""}`}>
+          {evento.titulo}
+          {evento.link && (
+            <span aria-hidden className="ml-1.5 text-base text-gold">
+              ↗
+            </span>
+          )}
+        </h3>
         <p className="mt-1 text-sm text-mute">{formatEventoData(evento)}</p>
       </div>
-    </Link>
+    </>
+  );
+  const base = "flex h-full gap-5 rounded-3xl bg-white p-6 ring-1 ring-line";
+  if (!evento.link) return <div className={base}>{conteudo}</div>;
+  return (
+    <a
+      href={evento.link}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={`group ${base} transition-all hover:-translate-y-0.5 hover:shadow-xl hover:shadow-ink/5`}
+    >
+      {conteudo}
+    </a>
   );
 }
 

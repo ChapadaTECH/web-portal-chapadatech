@@ -95,7 +95,6 @@ export function projetosDoAluno(aluno: Aluno) {
 export const getEventos = () =>
   memo("eventos", () => loadCollection("eventos", eventoSchema).sort(byDateDesc)) as Entry<Evento>[];
 
-export const getEvento = (slug: string) => getEventos().find((e) => e.slug === slug);
 
 /** Último instante em que o evento ainda conta como "próximo": o último dia, ou o fim do mês se a data é prevista. */
 const fimDoEvento = (e: Evento) => {

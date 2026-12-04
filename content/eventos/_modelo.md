@@ -1,4 +1,6 @@
 ---
+# Copie para content/eventos/<nome-do-evento>.md. Eventos não têm página própria no site:
+# o card na agenda da home leva para o link do evento (Even3, Sympla…).
 titulo: Nome do evento
 tipo: palestra   # curso | palestra | workshop | hackathon | visita-tecnica | exploreads
 data: 2026-12-10
@@ -7,8 +9,5 @@ dataPrevista: false   # true = só o mês está definido (use o dia 01): exibe "
 horario: 19h às 22h   # opcional
 local: Auditório do campus
 resumo: Uma frase sobre o evento.
-inscricao: https://...   # opcional
-capa: /eventos/nome-do-evento/cartaz.jpg   # opcional: cartaz em /public/eventos/<slug>/
+link: https://www.even3.com.br/...   # opcional: página com inscrição. Sem link, o card não é clicável (evento ainda não definido)
 ---
-
-Programação, convidados e informações adicionais.

@@ -41,7 +41,6 @@ npm run brand   # gera src/app/opengraph-image.png, twitter-image.png e brand/ou
 | --- | --- |
 | `/` | Landing com seções-âncora: `#encontros`, `#projetos`, `#curso`, `#professores`, `#participar`, `#contato` |
 | `/projetos/` e `/projetos/[slug]/` | Índice e página de cada projeto (URL para currículo/LinkedIn) |
-| `/eventos/[slug]/` | Página de cada encontro (link de divulgação) |
 
 O **blog** está fora do ar até haver ritmo de publicação: os posts continuam em `content/blog/` e a
 camada `getPosts()` segue pronta. Qualquer seção da landing pode voltar a ser página quando crescer.
@@ -57,7 +56,7 @@ src/
   lib/content.ts         # leitura + validação + Markdown → HTML
   components/home/       # seções da landing (hero, encontros, projetos, curso, professores, participar, contato)
   components/            # UI compartilhada (header, footer, cards, hero-constellation, primitives)
-  app/                   # rotas: /  /projetos  /projetos/[slug]  /eventos/[slug]
+  app/                   # rotas: /  /projetos  /projetos/[slug]
 ```
 
 ## Deploy (Firebase Hosting + GitHub Actions)

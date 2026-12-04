@@ -3,6 +3,9 @@
     "public": "out",
     "cleanUrls": true,
     "trailingSlash": true,
+    "redirects": [
+      { "source": "/eventos/**", "destination": "/#agenda", "type": 301 }
+    ],
     "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
     "headers": [
       {

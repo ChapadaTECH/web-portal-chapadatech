@@ -40,13 +40,14 @@ function SerraDesconectada() {
 }
 
 export default function NotFound() {
-  const proximo = splitEventos().proximos[0];
+  // Próximo evento com página de inscrição; sem link definido, o atalho vira "Participar"
+  const proximo = splitEventos().proximos.find((e) => e.link);
 
-  const caminhos = [
+  const caminhos: { href: string; titulo: string; desc: string; externo?: boolean }[] = [
     { href: "/", titulo: "Início", desc: "A comunidade, o curso e quem faz parte." },
     { href: "/projetos/", titulo: "Projetos", desc: "O que os estudantes já construíram." },
-    proximo
-      ? { href: `/eventos/${proximo.slug}/`, titulo: proximo.titulo, desc: `Próximo evento · ${formatEventoData(proximo)}` }
+    proximo?.link
+      ? { href: proximo.link, titulo: proximo.titulo, desc: `Próximo evento · ${formatEventoData(proximo)}`, externo: true }
       : { href: "/#participar", titulo: "Participar", desc: "Como entrar na comunidade." },
     { href: contactHref, titulo: "Contato", desc: "Fale com os professores." },
   ];
@@ -86,12 +87,13 @@ export default function NotFound() {
               <li key={c.href}>
                 <Link
                   href={c.href}
+                  {...(c.externo ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                   className="group flex h-full flex-col rounded-2xl bg-white/[0.04] p-5 ring-1 ring-white/10 transition-colors hover:bg-white/[0.08] hover:ring-gold/50"
                 >
                   <span className="flex items-center justify-between gap-3 font-display font-semibold text-paper">
                     {c.titulo}
                     <span aria-hidden className="text-gold transition-transform group-hover:translate-x-1">
-                      →
+                      {c.externo ? "↗" : "→"}
                     </span>
                   </span>
                   <span className="mt-1.5 text-sm text-paper/60">{c.desc}</span>

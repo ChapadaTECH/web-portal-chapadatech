@@ -42,13 +42,14 @@ function portas(proximo?: Entry<Evento>): Porta[] {
           href: `${site.repo}/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22`,
           externo: true,
         },
-        ...(proximo
+        // Só aparece quando o próximo evento já tem página de inscrição
+        ...(proximo?.link
           ? [
               {
-                label: proximo.inscricao ? "Inscreva-se no próximo evento" : "Veja o próximo evento",
+                label: "Inscreva-se no próximo evento",
                 desc: `${proximo.titulo} · ${formatEventoData(proximo)}`,
-                href: proximo.inscricao ?? `/eventos/${proximo.slug}/`,
-                externo: !!proximo.inscricao,
+                href: proximo.link,
+                externo: true,
               },
             ]
           : []),
