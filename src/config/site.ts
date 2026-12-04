@@ -27,7 +27,7 @@ export const site = {
     github: "https://github.com/ChapadaTECH",
     youtube: "https://www.youtube.com/@chapadatech",
   },
-  repo: "https://github.com/ChapadaTECH/web-portal-jacobinatech", // usado em "Contribuir" e "Sugerir correção"
+  repo: "https://github.com/ChapadaTECH/web-portal-chapadatech", // usado em "Contribuir" e "Sugerir correção"
 } as const;
 
 /**
