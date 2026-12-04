@@ -3,7 +3,6 @@ import { site } from "@/config/site";
 
 const canais = [
   { label: "Instagram", desc: "Agenda e bastidores", href: site.social.instagram },
-  { label: "LinkedIn", desc: "Comunidade e vagas", href: site.social.linkedin },
   { label: "GitHub", desc: "Código dos projetos", href: site.social.github },
   { label: "YouTube", desc: "Palestras gravadas", href: site.social.youtube },
 ];
@@ -32,7 +31,7 @@ export function Contato() {
           </a>
         </div>
 
-        <ul className="grid gap-3 sm:grid-cols-2">
+        <ul className="grid gap-3">
           {canais.map((c) => (
             <li key={c.label}>
               <a
@@ -51,7 +50,7 @@ export function Contato() {
               </a>
             </li>
           ))}
-          <li className="sm:col-span-2">
+          <li>
             <p className="rounded-2xl p-6 text-sm text-paper/50 ring-1 ring-white/10">
               {site.contact.address} · Matrícula, calendário e documentação: consulte os canais
               oficiais da <InstitutionName className="font-semibold text-paper/80" />.
