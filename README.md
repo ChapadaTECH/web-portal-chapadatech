@@ -93,16 +93,6 @@ Requer o secret `FIREBASE_SERVICE_ACCOUNT_JACOBINATECH` nos environments `previe
 
 Deploy manual, se necessário: `npm run build && firebase deploy --only hosting`.
 
-## Antes de publicar
-
-- [ ] Substituir o **conteúdo de exemplo** em `content/` (projetos, professores, eventos e posts marcados como exemplo)
-- [ ] Preencher os `TODO` em `src/config/site.ts` (e-mail, redes, repositório, domínio)
-- [ ] Validar o texto de `src/components/home/curso.tsx` com a coordenação (dados oficiais do PPC)
-- [ ] Foto real (autorizada) de estudantes para o hero: prop `photo` em `src/components/hero-constellation.tsx`
-- [ ] **Alinhar com a coordenação e a comunicação da instituição** o uso de marca, imagens de estudantes e informações oficiais do curso
-- [ ] Coletar autorização de uso de imagem/nome de estudantes e professores
-- [x] Configurar `NEXT_PUBLIC_SITE_URL` no ambiente de build (sitemap e Open Graph)
-
 ## Contribuindo
 
 Veja [CONTRIBUTING.md](CONTRIBUTING.md).
