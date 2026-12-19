@@ -61,7 +61,7 @@ src/
 
 ## Deploy (Firebase Hosting + GitHub Actions)
 
-Projeto Firebase: `jacobinatech` · site: https://www.chapadatech.com (também em https://jacobinatech.web.app)
+Projeto Firebase: `jacobinatech` · site: https://www.chapadatech.com
 
 | Workflow | Quando | O que faz |
 | --- | --- | --- |
